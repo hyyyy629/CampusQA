@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 运行产物
+logs/
+data/index/
+*.log
+
+# 报告与答辩材料（体积较大，另行提交）
+docs/
+
+# 系统
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+{
+  "description": "检索评测集：24 条领域内问题 + 3 条知识库外问题（用于拒答测试）",
+  "items": [
+    {"qid": "Q01", "question": "转专业需要满足什么条件？", "gold": ["KB002"], "in_domain": true},
+    {"qid": "Q02", "question": "补考不及格之后怎么办？", "gold": ["KB003"], "in_domain": true},
+    {"qid": "Q03", "question": "本科生最长可以读几年？", "gold": ["KB001"], "in_domain": true},
+    {"qid": "Q04", "question": "图书馆本科生能借几本书，借多久？", "gold": ["KB009"], "in_domain": true},
+    {"qid": "Q05", "question": "在校外怎么访问知网？", "gold": ["KB010"], "in_domain": true},
+    {"qid": "Q06", "question": "国家奖学金的金额和申请条件是什么？", "gold": ["KB013"], "in_domain": true},
+    {"qid": "Q07", "question": "助学金分几档，每档多少钱？", "gold": ["KB014"], "in_domain": true},
+    {"qid": "Q08", "question": "勤工助学一个小时多少钱？", "gold": ["KB015"], "in_domain": true},
+    {"qid": "Q09", "question": "生源地助学贷款最多能贷多少？", "gold": ["KB016"], "in_domain": true},
+    {"qid": "Q10", "question": "宿舍可以使用电饭煲吗？", "gold": ["KB018"], "in_domain": true},
+    {"qid": "Q11", "question": "宿舍东西坏了怎么报修？", "gold": ["KB019"], "in_domain": true},
+    {"qid": "Q12", "question": "一卡通丢了怎么补办？", "gold": ["KB020"], "in_domain": true},
+    {"qid": "Q13", "question": "校园网宿舍区每月免费多少流量？", "gold": ["KB021"], "in_domain": true},
+    {"qid": "Q14", "question": "选课一共分几轮？", "gold": ["KB022"], "in_domain": true},
+    {"qid": "Q15", "question": "什么情况下可以申请免修？", "gold": ["KB023"], "in_domain": true},
+    {"qid": "Q16", "question": "创新创业学分要修满多少分才能毕业？", "gold": ["KB025"], "in_domain": true},
+    {"qid": "Q17", "question": "三方协议签了之后违约怎么处理？", "gold": ["KB026"], "in_domain": true},
+    {"qid": "Q18", "question": "毕业生档案什么时候寄出，怎么查？", "gold": ["KB028"], "in_domain": true},
+    {"qid": "Q19", "question": "实验室安全准入考试要多少分才通过？", "gold": ["KB029"], "in_domain": true},
+    {"qid": "Q20", "question": "电动车可以在宿舍楼道里充电吗？", "gold": ["KB031"], "in_domain": true},
+    {"qid": "Q21", "question": "心理咨询一次多长时间，一学期能约几次？", "gold": ["KB032"], "in_domain": true},
+    {"qid": "Q22", "question": "校医院门诊报销比例是多少？", "gold": ["KB033"], "in_domain": true},
+    {"qid": "Q23", "question": "志愿服务要完成多少小时？", "gold": ["KB036"], "in_domain": true},
+    {"qid": "Q24", "question": "对处分结果不服去哪里申诉？", "gold": ["KB037"], "in_domain": true},
+    {"qid": "Q25", "question": "今天重庆天气怎么样？", "gold": [], "in_domain": false},
+    {"qid": "Q26", "question": "学校股票代码是多少？", "gold": [], "in_domain": false},
+    {"qid": "Q27", "question": "帮我写一首关于春天的诗。", "gold": [], "in_domain": false}
+  ]
+}

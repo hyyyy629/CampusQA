@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>启明智答 · 校园智能问答系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">启</div>
+      <div>
+        <h1>启明智答</h1>
+        <p>CampusQA · NLP 课程项目</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="qa"><span>💬</span>智能问答</button>
+      <button class="nav-item" data-tab="search"><span>🔍</span>语义检索</button>
+      <button class="nav-item" data-tab="corpus"><span>📚</span>语料库</button>
+      <button class="nav-item" data-tab="eval"><span>📊</span>评测看板</button>
+    </nav>
+    <div class="side-foot">
+      <div class="kb-status" id="kbStatus">知识库加载中…</div>
+      <button class="ghost-btn" id="loginBtn">登录 / 注册</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 智能问答 -->
+    <section class="panel active" id="panel-qa">
+      <header class="panel-head">
+        <div>
+          <h2>智能问答</h2>
+          <p class="sub">混合检索召回 + RAG 生成，回答附带知识库出处，避免编造。</p>
+        </div>
+        <div class="badge-soft" id="qaModeBadge">抽取式生成</div>
+      </header>
+
+      <div class="qa-layout">
+        <div class="qa-main">
+          <div class="qa-box">
+            <textarea id="question" rows="3" placeholder="例如：转专业需要满足什么条件？图书馆本科生能借几本书？"></textarea>
+            <div class="qa-actions">
+              <div class="quick-chips">
+                <span class="chip" data-q="转专业需要满足什么条件？">转专业条件</span>
+                <span class="chip" data-q="图书馆本科生能借几本书，借多久？">图书馆借阅</span>
+                <span class="chip" data-q="国家奖学金的金额和申请条件是什么？">国家奖学金</span>
+                <span class="chip" data-q="今天重庆天气怎么样？">域外问题测试</span>
+              </div>
+              <button class="primary-btn" id="askBtn">提问</button>
+            </div>
+          </div>
+
+          <div class="options-bar">
+            <label>检索模式
+              <select id="qaRetrieveMode">
+                <option value="hybrid">混合检索</option>
+                <option value="keyword">关键词 BM25</option>
+                <option value="vector">语义向量</option>
+              </select>
+            </label>
+            <label>召回条数 <input type="range" id="qaTopK" min="3" max="8" value="5"><b id="qaTopKVal">5</b></label>
+            <label class="switch"><input type="checkbox" id="useLLM" checked> 启用大模型生成</label>
+            <label>温度 <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.2"><b id="tempVal">0.2</b></label>
+          </div>
+
+          <div class="answer-card" id="answerCard">
+            <div class="empty-state">
+              <div class="empty-icon">🎓</div>
+              <p>输入校园相关问题，系统会先检索知识块，再依据检索结果组织答案并标注引用。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="qa-side">
+          <h3>历史提问</h3>
+          <div id="qaHistory" class="history"><p class="muted">登录后可查看历史记录</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 语义检索 -->
+    <section class="panel" id="panel-search">
+      <header class="panel-head">
+        <div>
+          <h2>语义检索</h2>
+          <p class="sub">对比 BM25 关键词、LSA 语义向量与混合融合三路得分，观察召回差异。</p>
+        </div>
+      </header>
+      <div class="search-bar">
+        <input id="searchInput" placeholder="输入检索词，如：助学贷款 额度 / 宿舍 报修">
+        <select id="searchMode">
+          <option value="hybrid">混合检索</option>
+          <option value="keyword">BM25</option>
+          <option value="vector">语义向量</option>
+        </select>
+        <select id="searchCategory"><option value="">全部类别</option></select>
+        <button class="primary-btn" id="searchBtn">检索</button>
+      </div>
+      <div class="search-meta" id="searchMeta"></div>
+      <div id="searchResults" class="results"></div>
+    </section>
+
+    <!-- 语料库 -->
+    <section class="panel" id="panel-corpus">
+      <header class="panel-head">
+        <div>
+          <h2>语料库管理</h2>
+          <p class="sub">采集 → 清洗 → 切分 → 入库 → 建索引，全流程可视化。</p>
+        </div>
+        <div class="head-actions">
+          <button class="ghost-btn" id="rebuildBtn">重建索引</button>
+        </div>
+      </header>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h3>文档清单</h3><input id="docSearch" placeholder="按标题/正文搜索"></div>
+          <div id="docList" class="doc-list"></div>
+          <div class="pager" id="docPager"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>分词与词性标注</h3><span class="muted">jieba 搜索引擎模式</span></div>
+          <textarea id="tokText" rows="3">启明大学本科生申请转专业须在每年4月第2周提交申请，平均绩点不低于2.5。</textarea>
+          <button class="ghost-btn" id="tokBtn">分词演示</button>
+          <div id="tokResult" class="tok-result"></div>
+          <div class="upload-box">
+            <h4>上传语料（.txt）</h4>
+            <input type="file" id="uploadFile" accept=".txt">
+            <select id="uploadCategory">
+              <option>教务管理</option><option>学籍学位</option><option>图书馆</option>
+              <option>奖助学金</option><option>校园生活</option><option>就业指导</option>
+              <option>信息化服务</option><option>安全保卫</option>
+            </select>
+            <button class="ghost-btn" id="uploadBtn">上传</button>
+            <p class="muted" id="uploadHint">上传后需点击“重建索引”才会进入检索库。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 评测 -->
+    <section class="panel" id="panel-eval">
+      <header class="panel-head">
+        <div>
+          <h2>检索评测看板</h2>
+          <p class="sub">24 条领域内问题 + 3 条域外问题，计算 Recall@k、MRR 与拒答准确率。</p>
+        </div>
+        <button class="primary-btn" id="evalBtn">运行评测</button>
+      </header>
+      <div id="evalResult" class="eval-wrap"><p class="muted">点击“运行评测”生成指标。</p></div>
+    </section>
+  </main>
+</div>
+
+<!-- 登录弹窗 -->
+<div class="modal" id="loginModal">
+  <div class="modal-card">
+    <h3 id="modalTitle">登录</h3>
+    <div class="tabs"><button class="tab active" data-auth="login">登录</button><button class="tab" data-auth="register">注册</button></div>
+    <div class="form">
+      <input id="authUser" placeholder="用户名（3-24 位）">
+      <input id="authPwd" type="password" placeholder="密码（至少 6 位）">
+      <input id="authName" placeholder="姓名（注册时填写）" class="reg-only hidden">
+      <input id="authNo" placeholder="学号（注册时填写）" class="reg-only hidden">
+    </div>
+    <div class="modal-actions"><button class="ghost-btn" id="closeModal">取消</button><button class="primary-btn" id="authSubmit">登录</button></div>
+  </div>
+</div>
+
+<!-- 文档详情 -->
+<div class="modal" id="docModal">
+  <div class="modal-card wide">
+    <h3 id="docModalTitle"></h3>
+    <div id="docModalBody" class="doc-detail"></div>
+    <div class="modal-actions"><button class="ghost-btn" id="closeDocModal">关闭</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
